@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>rabbit hole</title>
+<style>
+html, body { height: 100%; margin: 0; background: #000; }
+body { display: grid; place-items: center; font: 18px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+a { color: #bdb8ae; text-decoration: none; padding: 12px; }
+a:focus-visible { outline: 1px solid #bdb8ae; }
+</style>
+<script>
+// Any address that does not exist goes back to the eye.
+// On a github.io address the site sits one folder down; on its own domain it sits at the root.
+(function () {
+  var first = location.pathname.split('/')[1] || '';
+  var home = /\.github\.io$/.test(location.hostname) && first ? '/' + first + '/' : '/';
+  if (location.pathname !== home) location.replace(home);
+})();
+</script>
+</head>
+<body>
+<a href="/">rabbit hole</a>
+</body>
+</html>
